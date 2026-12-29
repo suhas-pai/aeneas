@@ -52,8 +52,8 @@ thread_spinup:
 .type isr_interrupt_entry,STT_FUNC;
 
 isr_interrupt_entry:
-    sd sp, -248(sp)
-    addi sp, sp, -264
+    sd sp, -256(sp)
+    addi sp, sp, -272
 
     sd gp, 24(sp)
     sd tp, 32(sp)
