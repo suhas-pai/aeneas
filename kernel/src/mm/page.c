@@ -42,7 +42,7 @@ __debug_optimize(3) void zero_page(void *restrict page) {
     if (__builtin_expect(cbo_size != 0, 1)) {
         const void *const end = page + PAGE_SIZE;
         for (void *iter = page; iter != end; iter += cbo_size) {
-            asm volatile ("cbo.zero (%0)" :: "r"(iter));
+            asm volatile ("cbo.zero (%0)" :: "r"(iter) : "memory");
         }
 
         return;
@@ -83,7 +83,7 @@ void zero_multiple_pages(void *restrict page, const uint64_t count) {
     if (__builtin_expect(cbo_size != 0, 1)) {
         const void *const end = page + full_size;
         for (void *iter = page; iter != end; iter += cbo_size) {
-            asm volatile ("cbo.zero (%0)" :: "r"(iter));
+            asm volatile ("cbo.zero (%0)" :: "r"(iter) : "memory");
         }
 
         return;
